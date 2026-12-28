@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title>ORBITGUARD — Meghna-Sat 1</title>
+  <meta name="description" content="Orbital collision-risk decision-support tool for Meghna-Sat 1. Turn close-approach data into a clear risk readout and recommended action.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="astro-bg" aria-hidden="true"></div>
+
+  <aside class="ed-side">
+    <a class="ed-brand" href="#overview">
+      <svg viewBox="0 0 28 28" fill="none" aria-hidden="true">
+        <circle cx="14" cy="14" r="6" stroke="currentColor" stroke-width="1.4"/>
+        <ellipse cx="14" cy="14" rx="12" ry="4.8" transform="rotate(-32 14 14)" stroke="currentColor" stroke-width="1.4"/>
+        <circle cx="22.8" cy="8.8" r="1.6" fill="currentColor"/>
+      </svg>
+      <div><b>OrbitGuard</b><small>Meghna-Sat 1</small></div>
+    </a>
+    <nav id="sideNav" class="ed-snav" aria-label="Main navigation"></nav>
+    <div class="ed-side-card">
+      <b>CDM-2026-884</b>
+      <small>Active warning &middot; LEO 540 km</small>
+      <a href="#common">Open logic &rarr;</a>
+    </div>
+    <div class="sys-online">
+      <span class="sys-dot"></span>
+      <div><b>System Online</b><small>All modules operational</small></div>
+    </div>
+  </aside>
+
+  <div class="ed-shell">
+    <header class="ed-top">
+      <div id="top" class="ed-strip"></div>
+      <div class="ed-right">
+        <button type="button" id="cmdBtn" class="cmd-trigger" title="Quick command palette (Ctrl+K)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+          <span>Quick jump</span>
+          <kbd>Ctrl K</kbd>
+        </button>
+        <span id="clock" class="ed-clock"></span>
+        <div id="topStatus" class="ed-status"></div>
+      </div>
+    </header>
+    <main id="app"></main>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/three@0.152.2/build/three.min.js"></script>
+  <script src="js/core/data.js"></script>
+  <script src="js/core/decision.js"></script>
+  <script src="js/core/ui.js"></script>
+  <script src="js/core/globe.js"></script>
+  <script src="js/features/sound.js"></script>
+  <script src="js/features/assistant.js"></script>
+  <script src="js/features/palette.js"></script>
+  <script src="js/pages/overview.js"></script>
+  <script src="js/pages/common.js"></script>
+  <script src="js/pages/analysis.js"></script>
+  <script src="js/pages/simulation.js"></script>
+  <script src="js/pages/history.js"></script>
+  <script src="js/pages/settings.js"></script>
+  <script src="js/core/router.js"></script>
+</body>
+</html>

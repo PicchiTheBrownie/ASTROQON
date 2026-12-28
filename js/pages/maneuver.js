@@ -1,0 +1,2 @@
+PAGE.maneuver={title:'Maneuver Planner',
+show(a,d){const f=a.fuel?esc(a.fuel)+' kg':a.fuelPct!==''&&a.fuelPct!=null?esc(a.fuelPct)+'%':'N/A';app.innerHTML=`<section class="p"><h2>${esc(a.id)}</h2><p>Remaining fuel: ${f}<br>Required for burn: ${a.need?esc(a.need)+' kg':'N/A'}</p>${timesList(a)}<p>${esc(d.feas)}</p><p>Delta-v, burn time and thrust must come from flight dynamics.</p><a href="#analysis"><button>Edit inputs</button></a></section>`}};

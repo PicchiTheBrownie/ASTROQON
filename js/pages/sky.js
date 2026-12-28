@@ -1,0 +1,2 @@
+PAGE.sky={title:'Sky and news',
+show(){app.innerHTML='<section class="p"><p>External sites. No telescope control or live news feed.</p><ul>'+[['Telescope images (MicroObservatory)','https://mo-www.cfa.harvard.edu/OWN/'],['NASA news','https://www.nasa.gov/news/'],['NASA Orbital Debris Program','https://orbitaldebris.jsc.nasa.gov/']].map(l=>`<li><a style="color:#7adfff" target="_blank" rel="noopener" href="${l[1]}">${l[0]}</a></li>`).join('')+'</ul></section>'}};
