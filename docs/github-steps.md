@@ -1,11 +1,11 @@
 # GitHub (final commit before 31 Dec 2026, 11:59 PM BDT)
-Create an empty PUBLIC repository named orbitguard, then in the VS Code terminal:
+Create an empty PUBLIC repository named astroqon, then in the VS Code terminal:
 
     git init
     git add .
-    git commit -m "Add ORBITGUARD prototype"
+    git commit -m "Add ASTROQON prototype"
     git branch -M main
-    git remote add origin https://github.com/YOUR_NAME/orbitguard.git
+    git remote add origin https://github.com/YOUR_NAME/astroqon.git
     git push -u origin main
 
 After every real change (Starter Pack values, a fix, a document):

@@ -50,9 +50,9 @@ app.onsubmit=e=>{e.preventDefault();PAGE[page()].submit?.(e)};
 app.onchange=e=>{
   const t=e.target;
   if(t.dataset&&t.dataset.chk){
-    let st={};try{st=JSON.parse(localStorage.getItem('orbitguard-checks')||'{}')}catch(err){}
+    let st={};try{st=JSON.parse(localStorage.getItem('astroqon-checks')||'{}')}catch(err){}
     st[t.dataset.chk]=t.checked;
-    try{localStorage.setItem('orbitguard-checks',JSON.stringify(st))}catch(err){}
+    try{localStorage.setItem('astroqon-checks',JSON.stringify(st))}catch(err){}
   }
 };
 app.oninput=e=>PAGE[page()].input?.(e.target);

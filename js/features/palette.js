@@ -59,7 +59,7 @@
     const a=cur(),d=decide(a,db.cfg,Date.now());
     const fuel=a.fuelPct!==''&&a.fuelPct!=null?a.fuelPct+'%':a.fuel?a.fuel+' kg':'N/A';
     const text=[
-      `ORBITGUARD SHIFT BRIEFING — ${a.id}`,
+      `ASTROQON SHIFT BRIEFING — ${a.id}`,
       `Satellite: Meghna-Sat 1 (${a.alt||'540'} km LEO)`,
       `Intruder: ${a.intruder||'N/A'}`,
       `Miss distance: ${a.miss||'N/A'} m (±${a.sigma||'N/A'} m)`,

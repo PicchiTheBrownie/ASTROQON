@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><title>ORBITGUARD — 1-Page Project Sheet</title>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>ASTROQON — 1-Page Project Sheet</title>
 <style>
 @page{size:A4;margin:13mm}
 body{font:10.5pt/1.4 Arial,sans-serif;max-width:184mm;margin:auto;color:#111}
@@ -13,14 +13,14 @@ ul{padding-left:18px}
 mark{background:#fff3a0;padding:0 2px}
 .box{font-weight:bold}
 </style></head><body>
-<h1>ORBITGUARD</h1>
+<h1>ASTROQON</h1>
 <p class="sub">3rd BSCF National Astronomy Camp-26 · Secondary Problem Statement · 1-Page Project Sheet &amp; AI / Tool Disclosure</p>
 
 <table>
-  <tr><th>TEAM &amp; PROJECT OVERVIEW</th><td><strong>Team Name &amp; Tool Name:</strong> <mark>[Your Team Name]</mark> — ORBITGUARD</td></tr>
+  <tr><th>TEAM &amp; PROJECT OVERVIEW</th><td><strong>Team Name &amp; Tool Name:</strong> <mark>[Your Team Name]</mark> — ASTROQON</td></tr>
   <tr><th>BUILD TRACK (TICK ONE)</th><td><span class="box">&#9745; Track A: Working Prototype</span> &nbsp;&nbsp; &#9744; Track B: Clickable Mockup</td></tr>
-  <tr><th>GITHUB REPO URL (TRACK A ONLY)</th><td><mark>[https://github.com/YOUR_USERNAME/orbitguard]</mark></td></tr>
-  <tr><th>HOW YOUR TOOL DECIDES (3–4 LINES)</th><td>Operator inputs CDM data (miss distance, position uncertainty, P<sub>c</sub>, radar update timing, burn upload deadline, fuel). ORBITGUARD validates inputs and applies transparent, editable rule-based thresholds (action P<sub>c</sub> &ge; 1&times;10<sup>&minus;4</sup>, monitor P<sub>c</sub> &lt; 1&times;10<sup>&minus;6</sup>, stale data &gt; 6 h, upload lead margin 60 min). It outputs one of three actions—<em>Monitor Only</em>, <em>Prep &amp; Wait for Fresh Radar</em>, or <em>Immediate Avoidance Burn</em>—plus reasons, warnings, fuel feasibility, and next checks. A human operator approves every command.</td></tr>
+  <tr><th>GITHUB REPO URL (TRACK A ONLY)</th><td><mark>[https://github.com/YOUR_USERNAME/astroqon]</mark></td></tr>
+  <tr><th>HOW YOUR TOOL DECIDES (3–4 LINES)</th><td>Operator inputs CDM data (miss distance, position uncertainty, P<sub>c</sub>, radar update timing, burn upload deadline, fuel). ASTROQON validates inputs and applies transparent, editable rule-based thresholds (action P<sub>c</sub> &ge; 1&times;10<sup>&minus;4</sup>, monitor P<sub>c</sub> &lt; 1&times;10<sup>&minus;6</sup>, stale data &gt; 6 h, upload lead margin 60 min). It outputs one of three actions—<em>Monitor Only</em>, <em>Prep &amp; Wait for Fresh Radar</em>, or <em>Immediate Avoidance Burn</em>—plus reasons, warnings, fuel feasibility, and next checks. A human operator approves every command.</td></tr>
   <tr><th>KEY ASSUMPTIONS &amp; LIMITS</th><td><ul><li>P<sub>c</sub> is entered from the CDM, never calculated from miss distance.</li><li>Action threshold 10<sup>&minus;4</sup> follows NASA&rsquo;s 1-in-10,000 guideline; monitor threshold 10<sup>&minus;6</sup>, 6 h stale age, and 60 min lead margin are team assumptions.</li><li>No live radar feed, orbit propagation, or Delta-v maneuver design; 3D globe orbits are illustrative only. Data stays in browser local storage.</li></ul></td></tr>
   <tr><th>AI, CODE &amp; DESIGN TOOLS USED</th><td>Core prototype generated with Claude (Anthropic) and refined/verified with AI coding assistance from team requirements and BSCF Starter Pack. Tools: HTML, CSS, JavaScript, Node.js test runner, VS Code, GitHub. Team&rsquo;s own work: <mark>[describe what your team checked, edited, tested, and presented]</mark>.</td></tr>
   <tr><th>STAGE PRESENTERS (5–6 NAMES)</th><td><mark>[1. Name, 2. Name, 3. Name, 4. Name, 5. Name, 6. Name (optional)]</mark></td></tr>

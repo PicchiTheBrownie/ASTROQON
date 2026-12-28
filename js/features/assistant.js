@@ -11,7 +11,7 @@
   panel.innerHTML=`
     <div class="ai-head">
       <div>
-        <b>ORBITGUARD ASSISTANT</b>
+        <b>ASTROQON ASSISTANT</b>
         <small>Live telemetry Q&amp;A &middot; local rule-based</small>
       </div>
       <button type="button" id="ai-close" aria-label="Close assistant">&times;</button>
@@ -78,7 +78,7 @@
       return `There are <b>${db.history.length}</b> logged records in the <b>History</b> tab. You can search, expand, edit operator notes, or log new analyses from <b>Analyze</b>.`;
     }
     if(/limit|ai|claude|real|live|telescope/.test(q)){
-      return `Honest limits: ORBITGUARD does <b>not</b> calculate Pc, propagate orbits, connect to live radar, or control telescopes/spacecraft. I am a local rule-based assistant reading your live alert inputs (not an external LLM).`;
+      return `Honest limits: ASTROQON does <b>not</b> calculate Pc, propagate orbits, connect to live radar, or control telescopes/spacecraft. I am a local rule-based assistant reading your live alert inputs (not an external LLM).`;
     }
     if(/sound|beep|audio/.test(q)){
       return `Click the <b>Sound</b> button below the 3D Earth on the Overview page to toggle the proximity beep cue. It beeps faster when miss distance gets smaller.`;

@@ -1,5 +1,5 @@
 const $=s=>document.querySelector(s),esc=v=>String(v??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const KEY='orbitguard-v2';
+const KEY='astroqon-v1';
 const BASE={id:'CDM-2026-884',miss:'',pc:'',sigma:'650',quality:'unknown',last:'',next:'',deadline:'',fuel:'',need:'',notes:''};
 const relUtc=h=>new Date(Date.now()+h*36e5).toISOString().slice(0,16);
 const starterPack=()=>({id:'CDM-2026-884',intruder:'SL-16 DEB (~0.4 m, uncontrollable)',tca:relUtc(26),miss:'420',pc:'0.00085',sigma:'650',quality:'degraded',last:'',next:relUtc(5),deadline:relUtc(14),fuelPct:'18',fuel:'',need:'',full:'',vel:'7.5',alt:'540',lat:'22.3',lon:'90.4',missionTask:'Coastal flood-mapping pass over southern Bangladesh (in 18 h)',notes:'One avoidance burn reduces total mission life by ~2 months. Starter Pack common case.'});

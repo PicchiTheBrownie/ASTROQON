@@ -1,4 +1,4 @@
-# ORBITGUARD
+# ASTROQON
 Orbital collision-risk decision support prototype (Track A, BSCF National Astronomy Camp 2026).
 
 ## Run (VS Code)

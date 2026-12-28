@@ -52,5 +52,5 @@ function decide(a,c,now){
  if(missing.length)checks.push('Obtain: '+missing.join(', ')+'.');
  if(rec!=='MONITOR ONLY')checks.push('Ask flight dynamics for a maneuver plan (Delta-v, burn time, fuel use).');
  if(a.next&&rec==='PREP & WAIT FOR FRESH RADAR')checks.push('Monitor the next fresh radar update ('+when(a.next)+') and re-run this tool immediately.');
- checks.push('A human operator must approve any command. ORBITGUARD controls no spacecraft.');
+ checks.push('A human operator must approve any command. ASTROQON controls no spacecraft.');
  return{rec,cls,risk,odds,radarMarginMin,tcaHours,dlHours,nextHours,steps,why,warn,missing,checks,feas,change:`A new Pc below ${c.lo} or at/above ${c.hi}, fresher tracking, or a changed deadline or fuel figure.`}}
