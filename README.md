@@ -2,7 +2,7 @@
 Orbital collision-risk decision support prototype (Track A, BSCF National Astronomy Camp 2026).
 
 ## Run (VS Code)
-1. Unzip, then in VS Code: File > Open Folder > `orbitguard`.
+1. Unzip or clone, then in VS Code: File > Open Folder > `ASTROQON`.
 2. Double-click `index.html`, or install the "Live Server" extension and choose "Open with Live Server".
 No install or build step. Internet is needed only for the font and external links.
 
