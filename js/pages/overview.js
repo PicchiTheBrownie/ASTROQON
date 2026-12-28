@@ -35,7 +35,7 @@ PAGE.overview={
       <section class="dash-hero">
         <div class="dh-copy">
           <div class="dh-pill"><span class="dot ${d.cls}"></span><span>${esc(a.id)} &middot; ${esc(d.risk)} Risk</span></div>
-          <h1 class="dh-title">Protect<br><span>Meghna-Sat 1</span><em class="dh-spark" aria-hidden="true">&#10022;</em></h1>
+          <h1 class="dh-title">Protect<br><span>Meghna-Sat 1</span></h1>
           <p class="dh-desc">${summary}</p>
           <div class="dh-btns">
             <a href="#common"><button type="button" class="primary">View Logic &rarr;</button></a>
