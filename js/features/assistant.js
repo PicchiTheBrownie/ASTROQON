@@ -86,11 +86,44 @@
     return `For <b>${esc(a.id)}</b>, the active verdict is <b class="${d.cls}">${esc(d.rec)}</b>. Try asking about <b>Pc</b>, <b>fuel</b>, <b>why wait</b>, <b>timing</b>, <b>debris</b>, <b>history</b>, or <b>limits</b>.`;
   }
 
+  const isMobile=()=>window.innerWidth<=920||window.matchMedia('(pointer: coarse)').matches;
+
+  function syncViewport(){
+    if(!panel.hidden&&isMobile()&&window.visualViewport){
+      const vv=window.visualViewport;
+      const kb=Math.max(0,window.innerHeight-vv.height-vv.offsetTop);
+      if(kb>80){
+        panel.style.bottom=(kb+10)+'px';
+        panel.style.maxHeight=Math.max(180,vv.height-28)+'px';
+        return;
+      }
+    }
+    panel.style.bottom='';
+    panel.style.maxHeight='';
+  }
+
+  if(window.visualViewport){
+    window.visualViewport.addEventListener('resize',syncViewport);
+    window.visualViewport.addEventListener('scroll',syncViewport);
+  }
+
   btn.onclick=()=>{
     panel.hidden=!panel.hidden;
-    if(!panel.hidden)$('#ai-input').focus();
+    if(!panel.hidden){
+      syncViewport();
+      if(!isMobile())$('#ai-input').focus();
+    }else{
+      $('#ai-input').blur();
+      panel.style.bottom='';
+      panel.style.maxHeight='';
+    }
   };
-  $('#ai-close').onclick=()=>{panel.hidden=true};
+  $('#ai-close').onclick=()=>{
+    panel.hidden=true;
+    $('#ai-input').blur();
+    panel.style.bottom='';
+    panel.style.maxHeight='';
+  };
   panel.addEventListener('click',e=>{
     const chip=e.target.closest('[data-q]');
     if(!chip)return;
@@ -105,5 +138,6 @@
     addMsg(esc(q),'user');
     addMsg(answer(q),'bot');
     inp.value='';
+    if(isMobile())inp.blur();
   };
 })();
