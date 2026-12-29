@@ -669,14 +669,14 @@ summary{cursor:pointer;font-weight:500;color:#fff}
   .ed-brand svg{width:24px;height:24px}
   .ed-brand b{font-size:16px}
   .ed-side-card,.sys-online,.nav-lbl-d{display:none}
-  .nav-lbl-m{display:block;font-size:10px;font-weight:500;line-height:1.1;white-space:nowrap}
+  .nav-lbl-m{display:block;font-size:9px;font-weight:500;line-height:1.1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
   .ed-snav{
     position:fixed;
-    left:10px;right:10px;
+    left:8px;right:8px;
     bottom:calc(10px + env(safe-area-inset-bottom,0px));
     z-index:45;
-    display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:3px;
-    padding:6px;
+    display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:2px;
+    padding:5px;
     border-radius:20px;
     background:rgba(9,16,32,.9);
     border:1px solid rgba(125,211,252,.28);
@@ -932,4 +932,183 @@ summary{cursor:pointer;font-weight:500;color:#fff}
 @media(max-width:720px){
   .tab3d-box canvas{height:185px}
   .tab3d-box.tall canvas{height:205px}
+}
+
+/* ---------- About Us & Reviews / Suggestions ---------- */
+.about-hero{
+  display:grid;grid-template-columns:1.5fr 1fr;gap:18px;align-items:center;
+}
+.about-mission h2{margin:8px 0 8px;font-size:19px;color:#fff}
+.about-mission p{color:var(--text-soft);line-height:1.6;margin:0 0 12px}
+.about-pills{display:flex;flex-wrap:wrap;gap:6px}
+.about-pills span{
+  padding:4px 10px;border-radius:999px;font-size:11px;font-weight:500;
+  color:#bae6fd;background:rgba(56,189,248,.11);border:1px solid rgba(125,211,252,.26);
+}
+.about-stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.as-box{
+  padding:13px 14px;border-radius:14px;text-align:center;
+  background:rgba(6,12,28,.55);border:1px solid rgba(125,211,252,.16);
+}
+.as-box b{display:block;font-size:20px;color:#7dd3fc;font-weight:700;font-family:var(--mono)}
+.as-box small{display:block;font-size:11px;color:var(--muted);margin-top:2px}
+.ab-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.ab-head h2{margin:0}
+.ab-head small{color:var(--muted);font-size:11.5px}
+
+/* ---------- Meet the Team: মহাজাগতিক 18 ---------- */
+.team-section{
+  font-family:'Hind Siliguri', var(--body);
+  padding:26px 26px 24px;
+  background:
+    radial-gradient(65% 48% at 50% 0%, rgba(56,189,248,.16), transparent 68%),
+    radial-gradient(45% 38% at 50% 100%, rgba(96,165,250,.09), transparent 70%),
+    var(--surface);
+}
+.team-header{text-align:center;margin-bottom:22px}
+.team-eyebrow{
+  display:inline-flex;align-items:center;gap:6px;padding:4px 14px;border-radius:999px;font-size:10.5px;
+  font-family:var(--body);font-weight:600;letter-spacing:.18em;color:#7dd3fc;
+  background:rgba(56,189,248,.09);border:1px solid rgba(125,211,252,.28);
+  backdrop-filter:blur(12px);
+}
+.team-name{
+  margin:12px 0 6px;
+  font-family:'Noto Serif Bengali', var(--display), serif;
+  font-size:clamp(30px, 4.2vw, 46px);font-weight:700;line-height:1.18;letter-spacing:.01em;
+  background:linear-gradient(180deg, #ffffff 0%, #dbeafe 52%, #7dd3fc 100%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(0 6px 24px rgba(56,189,248,.22));
+}
+.team-header p{
+  margin:0;font-family:var(--body);font-size:12.5px;color:var(--muted);letter-spacing:.02em;
+}
+.team-header::after{
+  content:'';display:block;width:72px;height:1px;margin:14px auto 0;
+  background:linear-gradient(90deg, transparent, rgba(125,211,252,.65), transparent);
+}
+
+.mentor-wrap{display:flex;justify-content:center;margin:0 auto 24px}
+.mentor-card{
+  position:relative;display:flex;align-items:center;justify-content:center;text-align:center;
+  width:min(460px, 100%);padding:20px 26px;border-radius:22px;
+  background:linear-gradient(145deg, rgba(22,42,78,.72), rgba(8,15,32,.84));
+  border:1px solid rgba(125,211,252,.38);
+  backdrop-filter:blur(22px);
+  box-shadow:0 22px 52px rgba(0,0,0,.48), 0 0 32px rgba(56,189,248,.14), inset 0 1px 0 rgba(255,255,255,.18);
+  overflow:hidden;
+}
+.mentor-card::before{
+  content:'';position:absolute;left:28px;right:28px;top:0;height:1px;
+  background:linear-gradient(90deg, transparent, rgba(186,230,253,.88), rgba(56,189,248,.65), transparent);
+}
+.mentor-ring{
+  width:58px;height:58px;border-radius:18px;flex:none;display:grid;place-items:center;
+  font-family:var(--display);font-size:28px;font-weight:400;color:#04101f;
+  background:linear-gradient(140deg, #f0f9ff, #7dd3fc 48%, #38bdf8 100%);
+  box-shadow:0 0 28px rgba(56,189,248,.42), inset 0 1px 0 rgba(255,255,255,.65);
+}
+.mentor-info{min-width:0}
+.mentor-badge{
+  display:inline-block;padding:4px 13px;border-radius:999px;font-size:12px;font-weight:600;
+  color:#bae6fd;background:rgba(56,189,248,.14);border:1px solid rgba(125,211,252,.38);
+  margin-top:9px;letter-spacing:.03em;
+}
+.mentor-info b{
+  display:block;font-family:'Noto Serif Bengali', 'Hind Siliguri', sans-serif;
+  font-size:21px;color:#fff;font-weight:700;line-height:1.25;letter-spacing:.03em;
+}
+.mentor-info small{display:block;font-family:var(--body);font-size:11.5px;color:#94b0d6;margin-top:3px}
+
+.roster-head{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:0 4px 10px;margin-bottom:12px;border-bottom:1px solid rgba(125,211,252,.14);
+  font-size:13.5px;font-weight:600;color:#e2ecff;
+}
+.roster-head small{
+  font-family:var(--mono);font-size:11px;color:#7dd3fc;
+  padding:2px 9px;border-radius:999px;background:rgba(56,189,248,.1);border:1px solid rgba(125,211,252,.22);
+}
+.roster-sub{font-style:normal;font-weight:400;font-size:12px;color:var(--muted);margin-left:4px}
+
+.member-grid{
+  display:grid;grid-template-columns:repeat(4, minmax(0, 1fr));gap:10px;
+}
+.member-chip{
+  position:relative;display:flex;align-items:center;gap:9px;padding:10px 12px;border-radius:13px;
+  background:linear-gradient(155deg, rgba(16,28,56,.62), rgba(7,13,28,.74));
+  border:1px solid rgba(125,211,252,.15);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.06);
+  min-width:0;transition:border-color .18s ease, background .18s ease, box-shadow .18s ease, transform .18s ease;
+}
+.member-chip:hover{
+  transform:translateY(-2px);
+  border-color:rgba(56,189,248,.52);
+  background:linear-gradient(155deg, rgba(24,44,86,.78), rgba(10,20,42,.82));
+  box-shadow:0 10px 24px rgba(0,0,0,.34), 0 0 18px rgba(56,189,248,.16), inset 0 1px 0 rgba(255,255,255,.12);
+}
+.m-num{
+  width:25px;height:25px;border-radius:8px;flex:none;display:grid;place-items:center;
+  font-family:var(--mono);font-size:10.5px;font-weight:600;color:#7dd3fc;
+  background:rgba(56,189,248,.12);border:1px solid rgba(125,211,252,.26);
+}
+.m-name{
+  font-family:'Hind Siliguri', var(--body);font-size:13px;font-weight:500;
+  color:#f1f5f9;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;letter-spacing:.01em;
+}
+
+@media(max-width:1180px){.member-grid{grid-template-columns:repeat(4, minmax(0, 1fr))}}
+@media(max-width:920px){
+  .team-section{padding:20px 16px}
+  .member-grid{grid-template-columns:repeat(2, minmax(0, 1fr));gap:8px}
+  .mentor-card{padding:15px 16px;gap:13px}
+  .mentor-ring{width:48px;height:48px;font-size:23px;border-radius:14px}
+  .mentor-info b{font-size:15.5px}
+  .member-chip:hover{transform:none}
+}
+
+.rev-kind,.rev-filters{display:flex;gap:6px;flex-wrap:wrap}
+.rev-kind{margin:10px 0}
+.rev-kind button,.rev-filters button{
+  padding:5px 12px;border-radius:999px;font-size:11.5px;
+  color:var(--text-soft);background:rgba(255,255,255,.04);border:1px solid rgba(125,211,252,.18);
+}
+.rev-kind button.on,.rev-filters button.on{
+  color:#04101f;font-weight:600;border-color:#bae6fd;
+  background:linear-gradient(120deg,#7dd3fc,#38bdf8);
+}
+.rev-stars{display:flex;align-items:center;gap:10px;margin:8px 0;font-size:12px;color:var(--muted)}
+.star-row{display:flex;gap:4px}
+.star-btn{
+  padding:2px 6px;font-size:19px;line-height:1;background:transparent;border:0;
+  color:rgba(148,163,184,.4);cursor:pointer;transition:transform .12s ease,color .12s ease;
+}
+.star-btn.on{color:#fbbf24;text-shadow:0 0 10px rgba(251,191,36,.45)}
+.star-btn:hover{transform:scale(1.18)}
+
+.rev-list{display:flex;flex-direction:column;gap:10px;max-height:420px;overflow-y:auto;padding-right:2px}
+.rev-item{
+  padding:12px 14px;border-radius:14px;
+  background:rgba(6,12,28,.55);border:1px solid rgba(125,211,252,.15);
+}
+.rev-top{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.rev-top b{font-size:13px;color:#fff;margin-right:6px}
+.rev-badge{
+  display:inline-block;padding:1px 7px;border-radius:999px;font-size:10px;font-weight:600;
+}
+.rev-badge.rev{background:rgba(52,211,153,.16);color:#6ee7b7;border:1px solid rgba(52,211,153,.36)}
+.rev-badge.sug{background:rgba(56,189,248,.16);color:#7dd3fc;border:1px solid rgba(56,189,248,.36)}
+.rev-st{color:#fbbf24;font-size:12.5px;letter-spacing:1px}
+.rev-item p{margin:7px 0;font-size:12.5px;color:var(--text-soft);line-height:1.5}
+.rev-foot{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.rev-foot small{font-size:10.5px;color:var(--muted)}
+.rev-del{
+  padding:2px 8px;border-radius:999px;font-size:10.5px;color:#fda4af;
+  background:transparent;border:1px solid rgba(251,113,133,.28);
+}
+.rev-del:hover{background:rgba(251,113,133,.16)}
+
+@media(max-width:920px){
+  .about-hero{grid-template-columns:1fr}
+  .team-grid{grid-template-columns:1fr}
 }
