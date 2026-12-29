@@ -1,10 +1,10 @@
 // Vercel Serverless Function: /api/assistant
 // Uses GEMINI_API_KEY from Vercel Environment Variables (never exposed to browser/GitHub).
-let cachedModel = null;
+let cachedModels = null;
 
-async function pickModel(apiKey) {
-  if (process.env.GEMINI_MODEL) return process.env.GEMINI_MODEL;
-  if (cachedModel) return cachedModel;
+async function getCandidateModels(apiKey) {
+  if (process.env.GEMINI_MODEL) return [process.env.GEMINI_MODEL];
+  if (cachedModels && cachedModels.length) return cachedModels;
 
   const listRes = await fetch(
     `https://generativelanguage.googleapis.com/v1beta/models?key=${encodeURIComponent(apiKey)}`
@@ -13,29 +13,30 @@ async function pickModel(apiKey) {
     throw new Error(`ListModels failed (${listRes.status})`);
   }
   const data = await listRes.json();
-  const models = (data.models || []).filter(m =>
-    Array.isArray(m.supportedGenerationMethods) &&
-    m.supportedGenerationMethods.includes('generateContent')
-  );
+  const raw = (data.models || [])
+    .filter(m =>
+      Array.isArray(m.supportedGenerationMethods) &&
+      m.supportedGenerationMethods.includes('generateContent')
+    )
+    .map(m => String(m.name || '').replace(/^models\//, ''));
 
-  // Prefer fast general-purpose flash models; skip audio/image/tts/embedding/robotics models
-  const isTextChat = name =>
-    !/embed|imagen|veo|tts|audio|live|robotics|computer-use|image/i.test(name);
-  const candidates = models.map(m => String(m.name || '').replace(/^models\//, ''));
-  const clean = candidates.filter(isTextChat);
+  const isTextChat = n =>
+    !/embed|imagen|veo|tts|audio|live|robotics|computer-use|image|gemma/i.test(n);
+  const clean = raw.filter(isTextChat);
 
-  const chosen =
-    clean.find(n => /gemini-.*flash(?!.*lite)/i.test(n)) ||
-    clean.find(n => /gemini-.*flash/i.test(n)) ||
-    clean.find(n => /gemini-/i.test(n)) ||
-    clean[0] ||
-    candidates[0];
-
-  if (!chosen) {
+  // Order: flash-lite / versioned flash / generic flash / other gemini text models
+  const ordered = [
+    ...clean.filter(n => /gemini-.*flash-lite/i.test(n)),
+    ...clean.filter(n => /gemini-\d.*flash(?!-lite)/i.test(n)),
+    ...clean.filter(n => /gemini-flash/i.test(n)),
+    ...clean.filter(n => /gemini-/i.test(n))
+  ];
+  const unique = [...new Set(ordered)];
+  if (!unique.length) {
     throw new Error('No generateContent model available for this API key');
   }
-  cachedModel = chosen;
-  return chosen;
+  cachedModels = unique.slice(0, 6);
+  return cachedModels;
 }
 
 module.exports = async function handler(req, res) {
@@ -70,55 +71,69 @@ module.exports = async function handler(req, res) {
     ].join('\n');
 
     const telemetry = JSON.stringify(ctx, null, 2);
-    const model = await pickModel(apiKey);
-    const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(apiKey)}`;
-
-    const upstream = await fetch(url, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        system_instruction: { parts: [{ text: systemPrompt }] },
-        contents: [
-          {
-            role: 'user',
-            parts: [
-              {
-                text: `LIVE ASTROQON ALERT CONTEXT:\n${telemetry}\n\nUSER QUESTION:\n${question}`
-              }
-            ]
-          }
-        ],
-        generationConfig: {
-          temperature: 0.4,
-          maxOutputTokens: 320
+    const payload = JSON.stringify({
+      system_instruction: { parts: [{ text: systemPrompt }] },
+      contents: [
+        {
+          role: 'user',
+          parts: [
+            {
+              text: `LIVE ASTROQON ALERT CONTEXT:\n${telemetry}\n\nUSER QUESTION:\n${question}`
+            }
+          ]
         }
-      })
+      ],
+      generationConfig: {
+        temperature: 0.4,
+        maxOutputTokens: 320
+      }
     });
 
-    if (!upstream.ok) {
-      // Clear cached model if it disappeared so the next call re-discovers
-      if (upstream.status === 404) cachedModel = null;
-      let detail = 'Upstream AI error';
-      try {
-        const errData = await upstream.json();
-        detail = errData?.error?.message || detail;
-      } catch (e) {}
-      return res.status(502).json({ error: 'Upstream AI error', status: upstream.status, model, detail: String(detail).slice(0, 180) });
+    const models = await getCandidateModels(apiKey);
+    let lastStatus = 502;
+    let lastModel = models[0];
+    let lastDetail = 'Upstream AI error';
+
+    for (const model of models) {
+      lastModel = model;
+      const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(apiKey)}`;
+      const upstream = await fetch(url, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: payload
+      });
+
+      if (upstream.ok) {
+        const data = await upstream.json();
+        const reply = data?.candidates?.[0]?.content?.parts
+          ?.map(p => p.text || '')
+          .join('')
+          .trim();
+        if (reply) {
+          return res.status(200).json({ reply, source: 'gemini', model });
+        }
+      } else {
+        lastStatus = upstream.status;
+        try {
+          const errData = await upstream.json();
+          lastDetail = errData?.error?.message || lastDetail;
+        } catch (e) {}
+        if (upstream.status === 401 || upstream.status === 403) break;
+      }
     }
 
-    const data = await upstream.json();
-    const reply = data?.candidates?.[0]?.content?.parts
-      ?.map(p => p.text || '')
-      .join('')
-      .trim();
-
-    if (!reply) {
-      return res.status(502).json({ error: 'Empty AI response', model });
-    }
-
-    return res.status(200).json({ reply, source: 'gemini', model });
+    if (lastStatus === 404) cachedModels = null;
+    return res.status(502).json({
+      error: 'Upstream AI error',
+      status: lastStatus,
+      model: lastModel,
+      detail: String(lastDetail).slice(0, 180)
+    });
   } catch (err) {
-    cachedModel = null;
-    return res.status(500).json({ error: 'Assistant request failed', detail: String(err?.message || '').slice(0, 140) });
+    cachedModels = null;
+    return res.status(500).json({
+      error: 'Assistant request failed',
+      detail: String(err?.message || '').slice(0, 140)
+    });
   }
 };
