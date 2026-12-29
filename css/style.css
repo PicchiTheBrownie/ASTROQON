@@ -1422,3 +1422,272 @@ details summary:hover{background:rgba(56,189,248,.06)}
 @media(max-width:920px){
   .bcard:hover,.pipe-box:hover,.rev-item:hover,.member-chip:hover{transform:none}
 }
+
+/* ---------- Minimal Aerospace & Robotics Engineering Layer ---------- */
+:root{
+  --radius:8px;
+  --surface:rgba(8,13,24,.88);
+  --line:rgba(148,163,184,.16);
+  --line-soft:rgba(148,163,184,.10);
+  --line-hover:rgba(56,189,248,.48);
+  --muted:#8b9eb8;
+}
+
+/* Remove decorative neon streaks & floating glow animations */
+.bcard::before,.pipeline-card::before,.dh-float::before,.stat-bar::before,.mentor-card::before,#ai-panel::before,.ed-side-card::before{
+  display:none !important;
+}
+.pipe-arrow{animation:none !important;opacity:.55;color:#64748b}
+.dhf-orb{
+  animation:none !important;
+  box-shadow:none !important;
+  background:#0ea5e9;
+  width:10px;height:10px;
+}
+
+/* Architectural sharp surfaces — crisp matte, zero glow soup */
+.bcard,.p,.stat-bar,.dh-float,.pipeline-card,.team-section,.mentor-card,.ed-cta-banner,.sim3d-card,.tab3d-box,.ed-side-card,.sys-online,.pipe-box,.qtile,.as-box,.rev-item,.sim,details{
+  border-radius:8px !important;
+  background:rgba(8,13,24,.86) !important;
+  border:1px solid rgba(148,163,184,.16) !important;
+  backdrop-filter:blur(8px) !important;
+  -webkit-backdrop-filter:blur(8px) !important;
+  box-shadow:none !important;
+}
+.pipe-box,.qtile,.as-box,.rev-item,details{
+  background:rgba(4,8,16,.78) !important;
+  border-color:rgba(148,163,184,.12) !important;
+}
+.bcard:hover,.pipe-box:hover,.qtile:hover,.rev-item:hover,.member-chip:hover,.mentor-card:hover,.sim3d-card:hover,.tab3d-box:hover{
+  transform:none !important;
+  border-color:rgba(56,189,248,.42) !important;
+  box-shadow:none !important;
+}
+
+/* Serious precision buttons & pills */
+button,.alert-chip,.dh-ghost,.dh-icon-btn,.sim3d-cams button,.preset-row button,.rev-kind button,.rev-filters button,.ai-chips button,.cmd-trigger,.ed-strip,.ed-status,.dh-pill,.team-eyebrow,.mentor-badge,.step-tag,.about-pills span,.pipe-opts span,.roster-head small{
+  border-radius:6px !important;
+  box-shadow:none !important;
+}
+button,.alert-chip,.dh-ghost,.dh-icon-btn,.sim3d-cams button,.preset-row button{
+  background:rgba(15,23,42,.82);
+  border:1px solid rgba(148,163,184,.2);
+  color:#e2e8f0;
+  font-weight:500;
+  transition:border-color .15s ease, background .15s ease, color .15s ease;
+}
+button:hover,.alert-chip:hover,.dh-ghost:hover,.dh-icon-btn:hover,.sim3d-cams button:hover,.preset-row button:hover{
+  transform:none !important;
+  background:rgba(30,41,59,.9);
+  border-color:rgba(148,163,184,.38);
+  color:#ffffff;
+}
+button.primary,.alert-chip.on,.rev-kind button.on,.rev-filters button.on,.sim3d-cams button.on{
+  background:#0284c7 !important;
+  border:1px solid #38bdf8 !important;
+  color:#f8fafc !important;
+  font-weight:600;
+  box-shadow:none !important;
+  filter:none !important;
+}
+button.primary:hover,.alert-chip.on:hover{
+  background:#0369a1 !important;
+  box-shadow:none !important;
+  filter:none !important;
+}
+.sim3d-cams .sim-burn-btn.on{
+  background:#065f46 !important;
+  border-color:#34d399 !important;
+  color:#ecfdf5 !important;
+}
+
+/* Crisp technical icon chips */
+.sb-ico,.qt-ico,.m-num{
+  border-radius:6px !important;
+  box-shadow:none !important;
+  background:rgba(15,23,42,.9) !important;
+  border:1px solid rgba(148,163,184,.22) !important;
+}
+.sb-cell:hover .sb-ico{transform:none !important}
+.sb-cell b,.as-box b,.pipe-kv b,.kf b,.st-item b,.ed-clock,.sim3d-tca,.m-num{
+  font-family:var(--mono) !important;
+  font-variant-numeric:tabular-nums;
+}
+
+/* Minimal engineering sidebar & topbar */
+@media(min-width:921px){
+  .ed-side{
+    background:rgba(5,9,18,.92);
+    border-right:1px solid rgba(148,163,184,.12);
+    backdrop-filter:blur(10px);
+    -webkit-backdrop-filter:blur(10px);
+  }
+}
+.ed-top{
+  background:rgba(5,9,18,.82);
+  border-bottom:1px solid rgba(148,163,184,.12);
+  backdrop-filter:blur(10px);
+}
+.ed-snav a{
+  border-radius:6px !important;
+  border:1px solid transparent;
+  box-shadow:none !important;
+}
+.ed-snav a:hover{
+  background:rgba(30,41,59,.55);
+  border-color:rgba(148,163,184,.14);
+  transform:none !important;
+}
+.ed-snav a.on{
+  background:rgba(14,165,233,.12) !important;
+  border-color:rgba(56,189,248,.34) !important;
+  box-shadow:none !important;
+}
+.ed-snav a.on::after{
+  border-radius:2px;
+  box-shadow:none;
+  width:2px;
+}
+.ed-snav a.on .nav-ico{color:#38bdf8}
+.nav-ico{
+  border-radius:6px;
+  box-shadow:none;
+}
+
+/* Serious robotics-style About Us / Team grid */
+.team-section{padding:24px}
+.team-eyebrow{
+  background:rgba(15,23,42,.9) !important;
+  border:1px solid rgba(148,163,184,.24) !important;
+  color:#94a3b8 !important;
+  letter-spacing:.14em;
+  font-family:var(--mono);
+  font-size:10px;
+}
+.team-eyebrow::before,.team-eyebrow::after{display:none}
+.team-header::after{
+  width:40px;height:1px;border-radius:0;
+  background:rgba(56,189,248,.5);
+}
+.mentor-card{
+  padding:20px 28px;
+  border-color:rgba(56,189,248,.32) !important;
+  background:rgba(10,18,34,.92) !important;
+}
+.mentor-badge{
+  font-family:var(--mono);
+  font-size:11px;
+  letter-spacing:.03em;
+  background:rgba(14,165,233,.1) !important;
+  border:1px solid rgba(56,189,248,.34) !important;
+  color:#7dd3fc !important;
+}
+.member-chip{
+  border-radius:6px !important;
+  padding:8px 11px !important;
+  background:rgba(4,8,16,.8) !important;
+  border:1px solid rgba(148,163,184,.14) !important;
+  box-shadow:none !important;
+}
+.m-num{
+  width:22px;height:22px;font-size:10px;
+  color:#7dd3fc !important;
+  border-color:rgba(56,189,248,.22) !important;
+}
+.m-name{font-size:12.2px;font-weight:500;letter-spacing:.02em}
+
+/* Serious engineering typography & inputs */
+.dh-title{
+  font-family:'Jost',sans-serif;
+  font-weight:600;
+  letter-spacing:-.025em;
+  text-shadow:none;
+}
+.dh-title span{color:#38bdf8}
+.step-tag{
+  font-family:var(--mono);
+  font-size:10px;
+  letter-spacing:.06em;
+  background:rgba(14,165,233,.12) !important;
+  border:1px solid rgba(56,189,248,.32) !important;
+  color:#7dd3fc !important;
+  padding:2px 7px;
+}
+input:not([type="range"]):not([type="checkbox"]),select,textarea{
+  border-radius:6px !important;
+  background:rgba(4,8,16,.9) !important;
+  border:1px solid rgba(148,163,184,.22) !important;
+}
+input:not([type="range"]):not([type="checkbox"]):focus,select:focus,textarea:focus{
+  border-color:#38bdf8 !important;
+  box-shadow:0 0 0 2px rgba(56,189,248,.16) !important;
+}
+
+/* Serious minimal AI Assistant panel */
+#ai-fab{
+  border-radius:6px !important;
+  background:rgba(8,13,24,.94) !important;
+  border:1px solid rgba(56,189,248,.38) !important;
+  box-shadow:0 8px 24px rgba(0,0,0,.45) !important;
+}
+#ai-fab:hover{transform:none !important;background:rgba(15,23,42,.98) !important}
+#ai-panel{
+  border-radius:10px !important;
+  background:rgba(6,11,22,.96) !important;
+  border:1px solid rgba(148,163,184,.22) !important;
+  box-shadow:0 20px 50px rgba(0,0,0,.62) !important;
+}
+.ai-head{background:rgba(10,16,30,.92);border-bottom:1px solid rgba(148,163,184,.14)}
+.ai-ava{
+  border-radius:6px !important;
+  background:rgba(14,165,233,.12) !important;
+  border:1px solid rgba(56,189,248,.34) !important;
+  box-shadow:none !important;
+}
+.ai-msg.bot{
+  border-radius:6px !important;
+  background:rgba(15,23,42,.88) !important;
+  border:1px solid rgba(148,163,184,.14) !important;
+  border-left:2px solid #38bdf8 !important;
+  box-shadow:none !important;
+}
+.ai-msg.user{
+  border-radius:6px !important;
+  background:#0284c7 !important;
+  color:#fff !important;
+  box-shadow:none !important;
+}
+.ai-form input{border-radius:6px !important}
+.ai-send{
+  border-radius:6px !important;
+  background:#0284c7 !important;
+  box-shadow:none !important;
+}
+.ai-send:hover{transform:none !important;background:#0369a1 !important;box-shadow:none !important}
+.ai-dot,.ed-status .dot,.dh-pill .dot{animation:none !important}
+
+/* Clean mobile bottom dock */
+@media(max-width:920px){
+  .ed-side{
+    background:rgba(5,9,18,.92) !important;
+    border-right:0 !important;
+    border-bottom:1px solid rgba(148,163,184,.12) !important;
+    backdrop-filter:none !important;
+    -webkit-backdrop-filter:none !important;
+    transform:none !important;
+    filter:none !important;
+    position:static !important;
+    z-index:auto !important;
+  }
+  .ed-snav{
+    position:fixed !important;
+    left:8px !important;right:8px !important;
+    bottom:calc(10px + env(safe-area-inset-bottom,0px)) !important;
+    z-index:45 !important;
+    border-radius:10px !important;
+    background:rgba(5,9,18,.96) !important;
+    border:1px solid rgba(148,163,184,.22) !important;
+    box-shadow:0 10px 28px rgba(0,0,0,.55) !important;
+  }
+  .bcard,.p,.stat-bar,.dh-float,.team-section,.mentor-card{border-radius:8px !important}
+}
