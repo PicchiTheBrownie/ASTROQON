@@ -22,7 +22,8 @@
 
 *{box-sizing:border-box}
 ::selection{background:rgba(56,189,248,.32);color:#fff}
-html,body{margin:0;padding:0;min-height:100vh;scrollbar-color:rgba(56,189,248,.28) transparent;scrollbar-width:thin}
+html,body{margin:0;padding:0;min-height:100vh;width:100%;max-width:100%;overflow-x:hidden;overscroll-behavior-x:none;scrollbar-color:rgba(56,189,248,.28) transparent;scrollbar-width:thin}
+button,a,input,select,textarea{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
 body{
   font:400 13.5px/1.55 var(--body);
   color:var(--text);
@@ -175,7 +176,7 @@ button.danger{color:#fda4af;border-color:rgba(251,113,133,.35);background:rgba(2
   box-shadow:0 10px 26px rgba(0,0,0,.26), inset 0 1px 0 rgba(255,255,255,.12);
 }
 .ed-strip{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:6px 14px;border-radius:999px;font-size:11.5px;color:var(--muted)}
-.st-item b{font-family:var(--mono);color:#f3f4f6;font-weight:500;margin-left:5px}
+.st-item b{font-family:var(--mono);color:#f3f4f6;font-weight:500;margin-left:5px;font-variant-numeric:tabular-nums;display:inline-block}
 .st-sep{width:1px;height:11px;background:var(--line)}
 .st-rec{font-weight:600;letter-spacing:.02em;font-size:11px}
 .ed-right{display:flex;align-items:center;gap:10px}
@@ -215,7 +216,7 @@ main>*:nth-child(3){animation-delay:.1s}
 }
 .dh-ghost{color:#fff;font-size:12.5px}
 .dh-icon-btn{padding:7px 12px;font-size:11.5px;color:var(--text-soft)}
-.dh-globe{position:relative;height:315px;width:100%}
+.dh-globe{position:relative;height:315px;width:100%;overflow:hidden;border-radius:16px}
 .dh-globe::before{
   content:'';position:absolute;inset:8% 12%;border-radius:50%;pointer-events:none;
   background:radial-gradient(circle, rgba(56,189,248,.18) 0%, rgba(96,165,250,.11) 40%, transparent 72%);
@@ -602,10 +603,40 @@ summary{cursor:pointer;font-weight:500;color:#fff}
   .ed-snav a.on .nav-ico{
     background:transparent;border:0;box-shadow:none;color:#7dd3fc;
   }
-  .ed-top{position:static;padding:10px 14px;backdrop-filter:none}
-  .ed-strip{border-radius:14px;padding:8px 12px}
+  .ed-top{position:static;padding:10px 14px;backdrop-filter:none;gap:8px;width:100%}
+  .ed-strip{
+    width:100%;border-radius:14px;padding:8px 12px;
+    display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 10px;
+    align-items:center;
+  }
+  .ed-strip .st-sep{display:none}
+  .ed-strip .st-item{font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .ed-strip .st-item b{margin-left:4px;font-size:11px}
+  .ed-strip .st-rec{grid-column:1/-1;text-align:center;padding:4px 8px;border-radius:8px;background:rgba(255,255,255,.04);border:1px solid var(--line-soft);font-size:10.5px}
+  .ed-right{width:100%;justify-content:space-between}
   .ed-top,main{padding-left:14px;padding-right:14px}
-  main{padding-bottom:32px}
+  main{padding-bottom:32px;overflow-x:hidden}
+  main>*{animation:none!important}
+  button:hover,.qtile:hover,.sb-cell:hover .sb-ico,#ai-fab:hover{transform:none!important}
+  input,select,textarea{font-size:16px!important}
+  .dh-btns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;width:100%}
+  .dh-btns button,.dh-btns a{justify-content:center;text-align:center;width:100%}
+  .preset-row{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px!important;width:100%}
+  .preset-row button{width:100%;text-align:center;padding:9px 8px;font-size:11.5px;white-space:normal;line-height:1.25}
+  .alert-tabs{display:flex;flex-wrap:wrap;gap:6px;width:100%}
+  .alert-tabs button{flex:1 1 auto;text-align:center;white-space:nowrap}
+  .sim3d-cams{width:100%;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+  .sim3d-cams button{width:100%;text-align:center;padding:7px 4px;font-size:11px}
+  .sim3d-cams .sim-burn-btn{grid-column:span 2}
+  .sim3d-hud-bot{flex-direction:column;align-items:stretch;gap:10px}
+  .sim3d-play{justify-content:space-between;width:100%}
+  .sim3d-scrub{width:100%;min-width:0}
+  .sim3d-tca{min-width:58px}
+  .tab3d-box,.sim3d-card,.bcard,.p,.stat-bar,.pipeline-card{max-width:100%;overflow:hidden}
+  .ed-cta-banner{padding:14px 16px}
+  .ed-cta-banner button,.ed-cta-banner a{width:100%;text-align:center;justify-content:center}
+  .ed-snav{transition:none;transform:translateZ(0);-webkit-transform:translateZ(0)}
+  #ai-fab{transition:none;transform:translateZ(0);-webkit-transform:translateZ(0)}
   #ai-fab{right:12px;bottom:calc(88px + env(safe-area-inset-bottom,0px));padding:8px 13px;font-size:11.5px;z-index:46}
   #ai-panel{
     left:auto;right:12px;

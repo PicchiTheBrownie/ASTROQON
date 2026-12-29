@@ -73,7 +73,8 @@ document.addEventListener('click',e=>{
   const target=a.getAttribute('href').slice(1);
   if(target===page())window.scrollTo(0,0);
 });
-onresize=globe;
+let _lastW=window.innerWidth;
+onresize=()=>{if(window.innerWidth!==_lastW){_lastW=window.innerWidth;globe()}};
 
 setInterval(()=>{
   $('#clock').textContent=new Date().toISOString().slice(11,19)+' UTC';
