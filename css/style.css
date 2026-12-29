@@ -1251,3 +1251,179 @@ details{
   .bcard,.p,.stat-bar,.dh-float,.team-section{border-radius:20px}
   .ed-snav{border-radius:24px}
 }
+
+/* ---------- BSCF AstroCamp 2026 Inspired Theme Layer ---------- */
+:root{
+  --bg:#030712;
+  --bg-side:#060c1a;
+  --surface:rgba(10,17,36,.72);
+  --line:rgba(255,255,255,.11);
+  --line-soft:rgba(255,255,255,.08);
+  --line-hover:rgba(56,189,248,.52);
+  --text:#f1f5f9;
+  --text-soft:#e2e8f0;
+  --muted:#a0aec0;
+  --ice:#38bdf8;
+  --blue:#0284c7;
+  --purple:#c084fc;
+  --gold:#fbbf24;
+  --body:'Jost','Hind Siliguri','Plus Jakarta Sans',system-ui,sans-serif;
+  --display:'Jost','Noto Serif Bengali',sans-serif;
+}
+
+.astro-bg{
+  background:
+    radial-gradient(ellipse 46% 36% at 18% 16%, rgba(59,42,140,.22), transparent 66%),
+    radial-gradient(ellipse 44% 34% at 84% 22%, rgba(14,116,144,.22), transparent 66%),
+    radial-gradient(ellipse 42% 32% at 72% 84%, rgba(180,83,9,.16), transparent 66%),
+    radial-gradient(ellipse 36% 28% at 24% 82%, rgba(109,40,217,.16), transparent 64%),
+    radial-gradient(1.5px 1.5px at 8% 14%, rgba(255,255,255,.88), transparent),
+    radial-gradient(1px 1px at 22% 46%, rgba(186,230,253,.78), transparent),
+    radial-gradient(1.5px 1.5px at 66% 18%, rgba(253,230,138,.72), transparent),
+    radial-gradient(1px 1px at 78% 58%, rgba(192,132,252,.65), transparent),
+    radial-gradient(1px 1px at 42% 76%, rgba(255,255,255,.72), transparent),
+    linear-gradient(180deg, #030712 0%, #070d1f 52%, #0b132b 100%) !important;
+}
+
+.dh-title{
+  font-family:'Jost',sans-serif;
+  font-weight:700;
+  letter-spacing:-.02em;
+  text-shadow:0 2px 18px rgba(3,7,18,.65);
+}
+.dh-title span{
+  background:none;
+  -webkit-background-clip:border-box;background-clip:border-box;
+  color:#7dd3fc;
+  filter:none;
+}
+
+.page-head h1,.team-name{
+  background:none;
+  -webkit-background-clip:border-box;background-clip:border-box;
+  color:#ffffff;
+  filter:none;
+}
+.team-header::after{
+  width:56px;height:2px;border-radius:999px;
+  background:rgba(56,189,248,.65);
+}
+
+button.primary{
+  background:linear-gradient(135deg, #0284c7 0%, #38bdf8 100%);
+  border:0;color:#ffffff;font-weight:700;letter-spacing:.01em;
+  box-shadow:0 8px 24px rgba(2,132,199,.45);
+}
+button.primary:hover{
+  filter:brightness(1.08);
+  box-shadow:0 12px 30px rgba(56,189,248,.62);
+}
+
+.bcard,.p,.stat-bar,.dh-float,.mentor-card,.pipeline-card{
+  background:rgba(10,17,36,.72);
+  border:1px solid rgba(255,255,255,.10);
+  backdrop-filter:blur(12px) saturate(125%);
+  -webkit-backdrop-filter:blur(12px) saturate(125%);
+  box-shadow:0 20px 46px rgba(0,0,0,.42), inset 0 1px 0 rgba(255,255,255,.07);
+}
+.bcard::before,.pipeline-card::before,.dh-float::before,.stat-bar::before,.mentor-card::before{
+  background:linear-gradient(90deg, transparent, rgba(56,189,248,.55) 50%, transparent);
+  opacity:.72;
+}
+.bcard:hover,.pipe-box:hover,.team-card:hover,.member-chip:hover,.mentor-card:hover{
+  border-color:rgba(45,212,191,.42);
+}
+
+.dh-pill,.team-eyebrow{
+  background:rgba(14,116,144,.22);
+  border:1px solid rgba(56,189,248,.34);
+  color:#bae6fd;
+}
+.mentor-badge{
+  background:rgba(245,158,11,.15);
+  border:1px solid rgba(251,191,36,.42);
+  color:#fde68a;
+}
+.mentor-card{
+  border-color:rgba(251,191,36,.32);
+  box-shadow:0 22px 50px rgba(0,0,0,.46), 0 0 32px rgba(245,158,11,.12), inset 0 1px 0 rgba(255,255,255,.1);
+}
+.ed-snav a.on{
+  background:linear-gradient(135deg, rgba(2,132,199,.26), rgba(192,132,252,.16));
+  border-color:rgba(56,189,248,.42);
+  box-shadow:0 6px 18px rgba(2,132,199,.22), inset 0 1px 0 rgba(255,255,255,.14);
+}
+.step-tag{
+  color:#bae6fd;
+  background:rgba(14,116,144,.28);
+  border:1px solid rgba(56,189,248,.42);
+  font-weight:600;
+  letter-spacing:.04em;
+}
+.ai-msg.user{
+  background:linear-gradient(135deg, #0284c7, #38bdf8);
+  color:#fff;
+}
+.ai-send{
+  background:linear-gradient(135deg, #0284c7, #38bdf8);
+  color:#fff;
+}
+#astro-cosmos-canvas{
+  position:fixed;inset:0;width:100%;height:100%;
+  z-index:-1;pointer-events:none;display:block;
+}
+.astro-bg{z-index:-2}
+
+/* ---------- Final Cohesive Polish ---------- */
+:root{--muted:#9fb1ca}
+.ed-brand b{font-family:'Jost',sans-serif;letter-spacing:.08em;font-weight:700}
+.ed-snav a{position:relative;transition:background .18s ease, border-color .18s ease, color .18s ease}
+.ed-snav a.on::after{
+  content:'';position:absolute;left:0;top:24%;bottom:24%;width:3px;border-radius:999px;
+  background:#38bdf8;box-shadow:0 0 10px rgba(56,189,248,.8);
+}
+@media(max-width:920px){
+  .ed-snav a.on::after{left:28%;right:28%;top:auto;bottom:3px;width:auto;height:2.5px}
+}
+.ed-top{
+  background:rgba(3,7,18,.42);
+  border-bottom:1px solid rgba(255,255,255,.07);
+}
+.bcard,.p,.stat-bar,.dh-float,.mentor-card,.pipeline-card{
+  transition:border-color .22s ease, box-shadow .22s ease, transform .22s ease;
+}
+.bcard:hover,.pipe-box:hover{
+  box-shadow:0 22px 52px rgba(0,0,0,.46), 0 0 24px rgba(56,189,248,.09), inset 0 1px 0 rgba(255,255,255,.1);
+}
+table{border-collapse:separate;border-spacing:0;width:100%}
+table th{
+  font-family:'Jost',sans-serif;font-weight:600;letter-spacing:.04em;font-size:11.5px;
+  text-transform:uppercase;color:#bae6fd;
+  background:rgba(14,116,144,.16);
+  border-bottom:1px solid rgba(56,189,248,.22);
+}
+table td{border-bottom:1px solid rgba(255,255,255,.06)}
+table tr:last-child td{border-bottom:0}
+table tr:hover td{background:rgba(56,189,248,.045)}
+details summary{
+  font-family:'Jost',sans-serif;font-weight:600;cursor:pointer;padding:11px 14px;
+  transition:background .16s ease;
+}
+details summary:hover{background:rgba(56,189,248,.06)}
+.ed-cta-banner{
+  background:
+    radial-gradient(60% 100% at 10% 50%, rgba(14,116,144,.22), transparent 65%),
+    radial-gradient(50% 100% at 90% 50%, rgba(245,158,11,.10), transparent 65%),
+    rgba(10,17,36,.78);
+  border:1px solid rgba(255,255,255,.11);
+}
+.sim3d-card,.tab3d-box{
+  border-color:rgba(255,255,255,.12);
+  box-shadow:0 22px 54px rgba(0,0,0,.48), inset 0 1px 0 rgba(255,255,255,.08);
+}
+.rev-item:hover,.member-chip:hover{
+  box-shadow:0 10px 24px rgba(0,0,0,.32), 0 0 16px rgba(56,189,248,.12);
+}
+@media(max-width:920px){
+  .bcard:hover,.pipe-box:hover,.rev-item:hover,.member-chip:hover{transform:none}
+}
