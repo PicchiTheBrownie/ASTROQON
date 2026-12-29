@@ -10,9 +10,19 @@
   panel.hidden=true;
   panel.innerHTML=`
     <div class="ai-head">
-      <div>
-        <b>ASTROQON ASSISTANT</b>
-        <small id="ai-mode">Live AI Q&amp;A &middot; local fallback ready</small>
+      <div class="ai-brand">
+        <div class="ai-ava" aria-hidden="true">
+          <svg viewBox="0 0 28 28" fill="none">
+            <circle cx="14" cy="14" r="5.5" stroke="currentColor" stroke-width="1.5"/>
+            <ellipse cx="14" cy="14" rx="11.5" ry="4.5" transform="rotate(-30 14 14)" stroke="currentColor" stroke-width="1.4"/>
+            <circle cx="22.5" cy="9" r="1.7" fill="currentColor"/>
+          </svg>
+          <span class="ai-ava-dot"></span>
+        </div>
+        <div>
+          <b>ASTROQON Assistant</b>
+          <small id="ai-mode">Live Gemini AI &middot; active telemetry</small>
+        </div>
       </div>
       <button type="button" id="ai-close" aria-label="Close assistant">&times;</button>
     </div>
@@ -27,8 +37,10 @@
       <div class="ai-msg bot">Hello operator. I read your live alert data (<b>CDM-2026-884</b> or whichever alert is active). Ask about <b>Pc</b>, <b>fuel</b>, <b>radar timing</b>, <b>uncertainty</b>, or <b>next checks</b>.</div>
     </div>
     <form id="ai-form" class="ai-form">
-      <input id="ai-input" type="text" placeholder="Ask about this alert, debris, fuel…" autocomplete="off">
-      <button type="submit" class="primary">Ask</button>
+      <input id="ai-input" type="text" placeholder="Ask anything about this alert…" autocomplete="off">
+      <button type="submit" class="ai-send" aria-label="Send message">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg>
+      </button>
     </form>
   `;
 
@@ -82,7 +94,7 @@
     if(busy)return;
     busy=true;
     addMsg(esc(q),'user');
-    const waitEl=addMsg('<small>Thinking…</small>','bot');
+    const waitEl=addMsg('<span class="ai-typing" aria-label="Thinking"><i></i><i></i><i></i></span>','bot');
     const mode=$('#ai-mode');
     try{
       const r=await fetch('/api/assistant',{
