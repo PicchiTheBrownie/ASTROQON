@@ -1273,16 +1273,11 @@ details{
 
 .astro-bg{
   background:
-    radial-gradient(ellipse 46% 36% at 18% 16%, rgba(59,42,140,.22), transparent 66%),
-    radial-gradient(ellipse 44% 34% at 84% 22%, rgba(14,116,144,.22), transparent 66%),
-    radial-gradient(ellipse 42% 32% at 72% 84%, rgba(180,83,9,.16), transparent 66%),
-    radial-gradient(ellipse 36% 28% at 24% 82%, rgba(109,40,217,.16), transparent 64%),
-    radial-gradient(1.5px 1.5px at 8% 14%, rgba(255,255,255,.88), transparent),
-    radial-gradient(1px 1px at 22% 46%, rgba(186,230,253,.78), transparent),
-    radial-gradient(1.5px 1.5px at 66% 18%, rgba(253,230,138,.72), transparent),
-    radial-gradient(1px 1px at 78% 58%, rgba(192,132,252,.65), transparent),
-    radial-gradient(1px 1px at 42% 76%, rgba(255,255,255,.72), transparent),
-    linear-gradient(180deg, #030712 0%, #070d1f 52%, #0b132b 100%) !important;
+    radial-gradient(ellipse 54% 40% at 14% 18%, rgba(67,56,202,.18), transparent 66%),
+    radial-gradient(ellipse 48% 36% at 88% 16%, rgba(8,145,178,.19), transparent 66%),
+    radial-gradient(ellipse 56% 32% at 50% 100%, rgba(14,165,233,.14), transparent 64%),
+    radial-gradient(ellipse 36% 28% at 78% 76%, rgba(49,46,129,.15), transparent 66%),
+    linear-gradient(180deg, #020611 0%, #050b1c 48%, #081229 100%) !important;
 }
 
 .dh-title{
