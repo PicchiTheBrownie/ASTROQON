@@ -12,7 +12,7 @@
     <div class="ai-head">
       <div>
         <b>ASTROQON ASSISTANT</b>
-        <small>Live telemetry Q&amp;A &middot; local rule-based</small>
+        <small id="ai-mode">Live AI Q&amp;A &middot; local fallback ready</small>
       </div>
       <button type="button" id="ai-close" aria-label="Close assistant">&times;</button>
     </div>
@@ -41,7 +41,68 @@
     div.innerHTML=text;
     log.appendChild(div);
     log.scrollTop=log.scrollHeight;
+    return div;
   };
+
+  const formatReply=s=>esc(String(s||''))
+    .replace(/\*\*(.+?)\*\*/g,'<b>$1</b>')
+    .replace(/`([^`]+)`/g,'<code>$1</code>')
+    .replace(/\n/g,'<br>');
+
+  function buildContext(){
+    const a=cur(),d=decide(a,db.cfg,Date.now());
+    const fuelPct=num(a.fuelPct)!=null?num(a.fuelPct):num(a.full)>0&&num(a.fuel)!=null?Math.round((num(a.fuel)/num(a.full))*100):null;
+    return {
+      alertId:a.id,
+      intruder:a.intruder||'Unknown',
+      altitudeKm:a.alt||'540',
+      relativeSpeedKms:a.vel||'7.5',
+      missDistanceM:a.miss||'missing',
+      uncertaintyM:a.sigma||'missing',
+      pc:a.pc||'missing',
+      odds:d.odds||null,
+      trackingQuality:a.quality||'unknown',
+      fuelRemainingPct:fuelPct,
+      nextFreshRadarUtc:a.next||'none',
+      burnDeadlineUtc:a.deadline||'missing',
+      tcaUtc:a.tca||'missing',
+      radarMarginMinutes:d.radarMarginMin,
+      riskLevel:d.risk,
+      recommendation:d.rec,
+      reasons:d.why,
+      warnings:d.warn,
+      nextChecks:d.checks,
+      thresholds:db.cfg,
+      historyCount:db.history.length
+    };
+  }
+
+  let busy=false;
+  async function askAI(q){
+    if(busy)return;
+    busy=true;
+    addMsg(esc(q),'user');
+    const waitEl=addMsg('<small>Thinking…</small>','bot');
+    const mode=$('#ai-mode');
+    try{
+      const r=await fetch('/api/assistant',{
+        method:'POST',
+        headers:{'Content-Type':'application/json'},
+        body:JSON.stringify({question:q,context:buildContext()})
+      });
+      if(!r.ok)throw new Error('fallback');
+      const data=await r.json();
+      if(!data.reply)throw new Error('empty');
+      waitEl.innerHTML=formatReply(data.reply);
+      if(mode)mode.textContent='Live Gemini AI · active telemetry';
+    }catch(err){
+      waitEl.innerHTML=answer(q);
+      if(mode)mode.textContent='Local rule-based mode · API offline';
+    }finally{
+      log.scrollTop=log.scrollHeight;
+      busy=false;
+    }
+  }
 
   function answer(raw){
     const q=raw.toLowerCase();
@@ -127,17 +188,14 @@
   panel.addEventListener('click',e=>{
     const chip=e.target.closest('[data-q]');
     if(!chip)return;
-    const q=chip.dataset.q;
-    addMsg(esc(q),'user');
-    addMsg(answer(q),'bot');
+    askAI(chip.dataset.q);
   });
   $('#ai-form').onsubmit=e=>{
     e.preventDefault();
     const inp=$('#ai-input'),q=inp.value.trim();
     if(!q)return;
-    addMsg(esc(q),'user');
-    addMsg(answer(q),'bot');
     inp.value='';
     if(isMobile())inp.blur();
+    askAI(q);
   };
 })();

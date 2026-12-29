@@ -35,7 +35,7 @@ PAGE.settings={
             <li>No live radar feed, orbit propagation, or Delta-v maneuver design.</li>
             <li>3D orbital geometry is illustrative only.</li>
             <li>All times are UTC; data is stored locally in your browser.</li>
-            <li><b>AI Disclosure:</b> Prototype built with Claude (Anthropic) and refined with AI coding assistance.</li>
+            <li><b>AI Disclosure:</b> Prototype built with Claude (Anthropic) and refined with AI coding assistance. Optional live chat uses <b>Gemini API</b> via Vercel serverless function (<code>/api/assistant</code>) with automatic local rule-based fallback.</li>
           </ul>
         </section>
       </div>
