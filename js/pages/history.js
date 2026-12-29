@@ -9,6 +9,13 @@ PAGE.history={
         </div>
       </div>
       <section class="p">
+        <div class="tab3d-box">
+          <canvas id="tab3dHistory"></canvas>
+          <div class="tab3d-cap">
+            <span><b>3D Alert Constellation</b> &middot; ${db.history.length} logged events</span>
+            <small>Green: Monitor &middot; Amber: Wait &middot; Red: Burn</small>
+          </div>
+        </div>
         <label style="max-width:420px;margin-bottom:12px">Search by alert ID, recommendation, or note
           <input id="q" placeholder="e.g. CDM-2026-884 or MONITOR">
         </label>
@@ -16,6 +23,7 @@ PAGE.history={
       </section>
     `;
     this.list('');
+    window.TAB3D?.mountConstellation($('#tab3dHistory'),db.history);
   },
   list(q){
     const r=db.history.map((h,i)=>[h,i]).filter(([h])=>(h.input.id+' '+h.rec+' '+(h.note||'')).toLowerCase().includes(q.toLowerCase()));
@@ -31,5 +39,6 @@ PAGE.history={
     if(b.dataset.hdel==null)return;
     if(b.textContent!=='Confirm delete'){b.textContent='Confirm delete';return}
     db.history.splice(+b.dataset.hdel,1);save();this.list($('#q').value);
+    window.TAB3D?.mountConstellation($('#tab3dHistory'),db.history);
   }
 };

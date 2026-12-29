@@ -40,6 +40,13 @@ PAGE.common={
 
         <section class="p">
           <h2><span class="step-tag">STEP 2 OF 3</span>Decision Logic</h2>
+          <div class="tab3d-box tall">
+            <canvas id="tab3dCommon"></canvas>
+            <div class="tab3d-cap">
+              <span><b>3D Encounter View</b> &middot; Miss ${esc(a.miss||'—')} m vs &plusmn;${esc(a.sigma||'—')} m bubble</span>
+              <small>Illustrative crossing geometry</small>
+            </div>
+          </div>
           <div class="visual-row">
             ${conjunctionRadar(a)}
             <div class="visual-stack">
@@ -60,6 +67,7 @@ PAGE.common={
         </section>
       </div>
     `;
+    window.TAB3D?.mountConjunction($('#tab3dCommon'),a,d);
   },
   click(b){
     const save884=sp=>{

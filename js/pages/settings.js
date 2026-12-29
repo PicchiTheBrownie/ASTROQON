@@ -23,6 +23,13 @@ PAGE.settings={
         </form>
         <section class="p">
           <h2>Assumptions &amp; Disclosure</h2>
+          <div class="tab3d-box">
+            <canvas id="tab3dSettings"></canvas>
+            <div class="tab3d-cap">
+              <span><b>3D Risk Zones</b> &middot; Monitor / Wait / Burn spheres</span>
+              <small>Thresholds: ${esc(db.cfg.lo)} &ndash; ${esc(db.cfg.hi)}</small>
+            </div>
+          </div>
           <ul>
             <li><b>Pc is entered, never calculated</b> from miss distance alone.</li>
             <li>No live radar feed, orbit propagation, or Delta-v maneuver design.</li>
@@ -33,6 +40,7 @@ PAGE.settings={
         </section>
       </div>
     `;
+    window.TAB3D?.mountThresholds($('#tab3dSettings'));
   },
   click(b){
     if(b.id!=='resetDemo')return;

@@ -25,12 +25,20 @@ PAGE.analysis={
         </form>
         <section class="p">
           <h2>Live Output</h2>
+          <div class="tab3d-box">
+            <canvas id="tab3dAnalysis"></canvas>
+            <div class="tab3d-cap">
+              <span><b>3D Spacecraft &amp; Fuel Ring</b> &middot; ${esc(a.id)}</span>
+              <small>Color reflects fuel &amp; risk status</small>
+            </div>
+          </div>
           ${pcScale(a,db.cfg)}
           ${uncGauge(a)}
           ${full(d)}
         </section>
       </div>
     `;
+    window.TAB3D?.mountSpacecraft($('#tab3dAnalysis'),a,d);
   },
   check(){
     const a=read($('#f')),er=validate(a);

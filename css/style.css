@@ -633,3 +633,168 @@ summary{cursor:pointer;font-weight:500;color:#fff}
 }
 @media(max-width:720px){.cmd-trigger span,.cmd-trigger kbd{display:none}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* ---------- Interactive 3D Satellite Mission Simulator ---------- */
+.sim3d-card{
+  position:relative;
+  border-radius:18px;
+  border:1px solid rgba(96,165,250,.22);
+  background:radial-gradient(120% 90% at 50% 45%, rgba(18,38,78,.42), rgba(5,10,24,.78));
+  backdrop-filter:blur(14px);
+  -webkit-backdrop-filter:blur(14px);
+  box-shadow:0 24px 60px rgba(0,0,0,.48), inset 0 1px 0 rgba(255,255,255,.06);
+  overflow:hidden;
+}
+.sim3d-hud-top{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+  flex-wrap:wrap;
+  padding:12px 16px;
+  border-bottom:1px solid rgba(96,165,250,.14);
+  background:rgba(6,12,28,.55);
+}
+.sim3d-status{
+  display:flex;
+  align-items:center;
+  gap:8px;
+  font-size:12.5px;
+  color:#e2e8f0;
+}
+.sim3d-ov{
+  padding:2px 8px;
+  border-radius:999px;
+  font-size:11px;
+  font-weight:600;
+  letter-spacing:.02em;
+}
+.sim3d-ov.ov{background:rgba(255,92,108,.18);color:#ff8a96;border:1px solid rgba(255,92,108,.4)}
+.sim3d-ov.cl{background:rgba(52,211,153,.16);color:#6ee7b7;border:1px solid rgba(52,211,153,.38)}
+.sim3d-cams{
+  display:flex;
+  align-items:center;
+  gap:6px;
+  flex-wrap:wrap;
+}
+.sim3d-cams button{
+  padding:5px 11px;
+  font-size:11.5px;
+  border-radius:999px;
+  border:1px solid rgba(148,163,184,.24);
+  background:rgba(15,23,42,.55);
+  color:#cbd5e1;
+  cursor:pointer;
+  transition:all .18s ease;
+}
+.sim3d-cams button:hover{border-color:rgba(56,189,248,.55);color:#f8fafc}
+.sim3d-cams button.on{
+  background:rgba(56,189,248,.22);
+  border-color:#38bdf8;
+  color:#e0f2fe;
+  box-shadow:0 0 14px rgba(56,189,248,.28);
+}
+.sim3d-cams .sim-burn-btn.on{
+  background:rgba(52,211,153,.22);
+  border-color:#34d399;
+  color:#a7f3d0;
+  box-shadow:0 0 14px rgba(52,211,153,.3);
+}
+.sim3d-stage{
+  position:relative;
+  width:100%;
+  height:430px;
+  overflow:hidden;
+}
+.sim3d-stage canvas{
+  width:100%;
+  height:100%;
+  display:block;
+  touch-action:pan-y;
+}
+.sim3d-hud-bot{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:14px;
+  flex-wrap:wrap;
+  padding:11px 16px;
+  border-top:1px solid rgba(96,165,250,.14);
+  background:rgba(6,12,28,.62);
+}
+.sim3d-play{
+  display:flex;
+  align-items:center;
+  gap:8px;
+}
+.sim3d-play select{
+  padding:5px 8px;
+  border-radius:8px;
+  border:1px solid rgba(148,163,184,.28);
+  background:rgba(15,23,42,.75);
+  color:#e2e8f0;
+  font-size:12px;
+}
+.sim3d-scrub{
+  flex:1;
+  min-width:190px;
+  display:flex;
+  align-items:center;
+  gap:10px;
+}
+.sim3d-scrub input[type="range"]{
+  flex:1;
+  margin:0;
+}
+.sim3d-tca{
+  font-family:"JetBrains Mono",monospace;
+  font-size:11.5px;
+  color:#38bdf8;
+  min-width:68px;
+  text-align:right;
+  font-weight:600;
+}
+.sim3d-note{
+  font-size:11px;
+  color:#94a3b8;
+  letter-spacing:.01em;
+}
+@media(max-width:720px){
+  .sim3d-stage{height:320px}
+  .sim3d-hud-top,.sim3d-hud-bot{padding:10px 12px}
+  .sim3d-note{width:100%;text-align:center}
+}
+
+/* ---------- Per-Tab 3D Visual Cards ---------- */
+.tab3d-box{
+  position:relative;
+  border-radius:14px;
+  border:1px solid rgba(96,165,250,.2);
+  background:radial-gradient(110% 90% at 50% 50%, rgba(16,36,72,.44), rgba(5,10,24,.72));
+  overflow:hidden;
+  margin-bottom:14px;
+}
+.tab3d-box canvas{
+  width:100%;
+  height:220px;
+  display:block;
+}
+.tab3d-box.tall canvas{height:245px}
+.tab3d-cap{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:8px;
+  flex-wrap:wrap;
+  padding:8px 13px;
+  border-top:1px solid rgba(96,165,250,.14);
+  background:rgba(6,12,28,.55);
+  font-size:11.5px;
+  color:#cbd5e1;
+}
+.tab3d-cap b{color:#38bdf8;font-weight:600}
+.tab3d-cap small{color:#94a3b8}
+@media(max-width:720px){
+  .tab3d-box canvas{height:185px}
+  .tab3d-box.tall canvas{height:205px}
+}

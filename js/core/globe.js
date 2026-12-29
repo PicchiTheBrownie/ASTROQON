@@ -70,6 +70,19 @@ function initThreeGlobe(cv){
   const earth=new THREE.Mesh(earthGeo,earthMat);
   world.add(earth);
 
+  // Subtle procedural drifting cloud layer
+  const cc=document.createElement('canvas');cc.width=512;cc.height=256;
+  const cx=cc.getContext('2d');
+  for(let i=0;i<150;i++){
+    const x=Math.random()*512,y=24+Math.random()*208,rx=18+Math.random()*42,ry=5+Math.random()*13;
+    const g=cx.createRadialGradient(x,y,2,x,y,rx);
+    g.addColorStop(0,`rgba(255,255,255,${0.08+Math.random()*0.13})`);g.addColorStop(1,'rgba(255,255,255,0)');
+    cx.save();cx.translate(x,y);cx.scale(1,ry/rx);cx.fillStyle=g;cx.beginPath();cx.arc(0,0,rx,0,Math.PI*2);cx.fill();cx.restore();
+  }
+  const cloudTex=new THREE.CanvasTexture(cc);cloudTex.wrapS=THREE.RepeatWrapping;
+  const clouds=new THREE.Mesh(new THREE.SphereGeometry(1.012,64,64),new THREE.MeshPhongMaterial({map:cloudTex,transparent:true,opacity:0.7,depthWrite:false}));
+  world.add(clouds);
+
   // Subtle realistic atmospheric limb scatter (ISS/NASA photo style)
   const atmoGeo=new THREE.SphereGeometry(1.04,64,64);
   const atmoMat=new THREE.ShaderMaterial({
@@ -132,17 +145,12 @@ function initThreeGlobe(cv){
   world.add(makeOrbit(0.88,1.58,orbitR,0x78b4ff,false));
   world.add(makeOrbit(-0.84,1.58,orbitR,0xff5c6c,true));
 
-  // Meghna-Sat 1 miniature 3D spacecraft
-  const satGroup=new THREE.Group();
-  const bodyMesh=new THREE.Mesh(new THREE.BoxGeometry(0.05,0.05,0.065),new THREE.MeshStandardMaterial({color:0xf2f5fa,metalness:0.65,roughness:0.25}));
-  const panelMat=new THREE.MeshStandardMaterial({color:0x2b6cb0,metalness:0.5,roughness:0.3,emissive:0x0f2747,emissiveIntensity:0.6});
-  const pL=new THREE.Mesh(new THREE.BoxGeometry(0.14,0.008,0.048),panelMat);pL.position.x=-0.105;
-  const pR=new THREE.Mesh(new THREE.BoxGeometry(0.14,0.008,0.048),panelMat);pR.position.x=0.105;
-  satGroup.add(bodyMesh,pL,pR);
+  // Meghna-Sat 1 realistic 3D spacecraft
+  const satGroup=window.TAB3D?window.TAB3D.makeSat(0.16):new THREE.Group();
   world.add(satGroup);
 
-  // Debris marker SL-16 DEB
-  const debMesh=new THREE.Mesh(new THREE.SphereGeometry(0.028,16,16),new THREE.MeshBasicMaterial({color:0xff5c6c}));
+  // Debris marker SL-16 DEB (realistic tumbled rocket-body fragment)
+  const debMesh=window.TAB3D?window.TAB3D.makeDebris(0.2):new THREE.Mesh(new THREE.SphereGeometry(0.028,16,16),new THREE.MeshBasicMaterial({color:0xff5c6c}));
   world.add(debMesh);
 
   // Closest Approach pulsing beacon ring
@@ -177,7 +185,7 @@ function initThreeGlobe(cv){
     gnd:makeTag('gnd','BANGLADESH')
   };
 
-  glState={cv,renderer,scene,camera,world,satGroup,debMesh,caDot,caRing,gMarker,orbitR,labels};
+  glState={cv,renderer,scene,camera,world,clouds,satGroup,debMesh,caDot,caRing,gMarker,orbitR,labels};
 }
 
 function placeLabel(el,worldPos,camera,w,h){
@@ -194,7 +202,7 @@ function placeLabel(el,worldPos,camera,w,h){
 
 function drawThreeFrame(){
   if(!glState)return;
-  const {cv,renderer,scene,camera,world,satGroup,debMesh,caDot,caRing,gMarker,orbitR,labels}=glState;
+  const {cv,renderer,scene,camera,world,clouds,satGroup,debMesh,caDot,caRing,gMarker,orbitR,labels}=glState;
   const w=cv.clientWidth||600,h=cv.clientHeight||400;
   if(cv.width!==Math.round(w*Math.min(devicePixelRatio||1,2))||cv.height!==Math.round(h*Math.min(devicePixelRatio||1,2))){
     renderer.setSize(w,h,false);
@@ -204,6 +212,7 @@ function drawThreeFrame(){
   camera.position.z=4.1/Math.max(0.65,Math.min(1.65,zoom));
   world.rotation.y=rot;
   world.rotation.x=tilt;
+  if(clouds)clouds.rotation.y+=0.0005;
 
   // Update satellite & debris positions along orbits
   const satPos=t=>{

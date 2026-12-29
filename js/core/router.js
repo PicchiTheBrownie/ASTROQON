@@ -35,7 +35,9 @@ function updateLiveBars(){
 }
 
 function render(){
+  window.TAB3D?.destroy();
   const p=page(),a=cur(),d=decide(a,db.cfg,Date.now());
+  if(p!=='simulation')window.SIM3D?.destroy();
   app.dataset.page=p;
   const tabs=NAV_ITEMS.filter(([k])=>PAGE[k]);
   const sn=$('#sideNav');
