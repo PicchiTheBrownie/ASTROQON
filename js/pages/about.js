@@ -2,7 +2,7 @@ const REVIEWS_KEY = 'astroqon-reviews';
 
 const TEAM_NAME = 'মহাজাগতিক 18';
 const MENTOR = {
-  label: 'Mentor, Team 18 · Lead Designer & Developer',
+  label: 'Mentor, Team 18',
   name: 'SAMIUL ALIM SYIUM'
 };
 
