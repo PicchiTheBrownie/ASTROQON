@@ -1,34 +1,35 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><title>ASTROQON — 1-Page Project Sheet</title>
 <style>
 @page{size:A4;margin:13mm}
-body{font:10.5pt/1.4 Arial,sans-serif;max-width:184mm;margin:auto;color:#111}
+body{font:10pt/1.4 Arial,sans-serif;max-width:184mm;margin:auto;color:#111}
 h1{margin:0;font-size:18pt}
 .sub{margin:2px 0 10px;color:#444;font-size:9.5pt}
 table{width:100%;border-collapse:collapse;margin:8px 0 12px}
 th,td{border:1px solid #1b2a4a;padding:6px 8px;vertical-align:top;text-align:left}
-th{background:#0f1d38;color:#fff;width:31%;font-size:9.5pt;letter-spacing:.2px}
+th{background:#0f1d38;color:#fff;width:31%;font-size:9pt;letter-spacing:.2px}
 h2{font-size:11.5pt;margin:10px 0 4px;border-bottom:1.5px solid #0f1d38;padding-bottom:2px}
 p,ul{margin:3px 0}
 ul{padding-left:18px}
 mark{background:#fff3a0;padding:0 2px}
 .box{font-weight:bold}
+a{color:#0f3d7a;text-decoration:none}
 </style></head><body>
 <h1>ASTROQON</h1>
 <p class="sub">3rd BSCF National Astronomy Camp-26 · Secondary Problem Statement · 1-Page Project Sheet &amp; AI / Tool Disclosure</p>
 
 <table>
-  <tr><th>TEAM &amp; PROJECT OVERVIEW</th><td><strong>Team Name &amp; Tool Name:</strong> <mark>[Your Team Name]</mark> — ASTROQON</td></tr>
+  <tr><th>TEAM &amp; PROJECT OVERVIEW</th><td><strong>Team Name &amp; Tool Name:</strong> মহাজাগতিক 18 (Team 18) — ASTROQON<br><strong>Mentor:</strong> SAMIUL ALIM SYIUM</td></tr>
   <tr><th>BUILD TRACK (TICK ONE)</th><td><span class="box">&#9745; Track A: Working Prototype</span> &nbsp;&nbsp; &#9744; Track B: Clickable Mockup</td></tr>
-  <tr><th>GITHUB REPO URL (TRACK A ONLY)</th><td><mark>[https://github.com/YOUR_USERNAME/astroqon]</mark></td></tr>
+  <tr><th>GITHUB REPO URL (TRACK A ONLY)</th><td><a href="https://github.com/PicchiTheBrownie/ASTROQON">https://github.com/PicchiTheBrownie/ASTROQON</a><br><small>Live Demo: <a href="https://astroqon.vercel.app">https://astroqon.vercel.app</a></small></td></tr>
   <tr><th>HOW YOUR TOOL DECIDES (3–4 LINES)</th><td>Operator inputs CDM data (miss distance, position uncertainty, P<sub>c</sub>, radar update timing, burn upload deadline, fuel). ASTROQON validates inputs and applies transparent, editable rule-based thresholds (action P<sub>c</sub> &ge; 1&times;10<sup>&minus;4</sup>, monitor P<sub>c</sub> &lt; 1&times;10<sup>&minus;6</sup>, stale data &gt; 6 h, upload lead margin 60 min). It outputs one of three actions—<em>Monitor Only</em>, <em>Prep &amp; Wait for Fresh Radar</em>, or <em>Immediate Avoidance Burn</em>—plus reasons, warnings, fuel feasibility, and next checks. A human operator approves every command.</td></tr>
-  <tr><th>KEY ASSUMPTIONS &amp; LIMITS</th><td><ul><li>P<sub>c</sub> is entered from the CDM, never calculated from miss distance.</li><li>Action threshold 10<sup>&minus;4</sup> follows NASA&rsquo;s 1-in-10,000 guideline; monitor threshold 10<sup>&minus;6</sup>, 6 h stale age, and 60 min lead margin are team assumptions.</li><li>No live radar feed, orbit propagation, or Delta-v maneuver design; 3D globe orbits are illustrative only. Data stays in browser local storage.</li></ul></td></tr>
-  <tr><th>AI, CODE &amp; DESIGN TOOLS USED</th><td>Core prototype generated with Claude (Anthropic) and refined/verified with AI coding assistance from team requirements and BSCF Starter Pack. Tools: HTML, CSS, JavaScript, Node.js test runner, VS Code, GitHub. Team&rsquo;s own work: <mark>[describe what your team checked, edited, tested, and presented]</mark>.</td></tr>
-  <tr><th>STAGE PRESENTERS (5–6 NAMES)</th><td><mark>[1. Name, 2. Name, 3. Name, 4. Name, 5. Name, 6. Name (optional)]</mark></td></tr>
+  <tr><th>KEY ASSUMPTIONS &amp; LIMITS</th><td><ul><li>P<sub>c</sub> is entered from the CDM, never calculated from miss distance.</li><li>Action threshold 10<sup>&minus;4</sup> follows NASA&rsquo;s 1-in-10,000 guideline; monitor threshold 10<sup>&minus;6</sup>, 6 h stale age, and 60 min lead margin are team assumptions.</li><li>No live radar feed, orbit propagation, or Delta-v maneuver design; 3D orbits and bubbles are illustrative only. Data stays in browser <code>localStorage</code>.</li></ul></td></tr>
+  <tr><th>AI, CODE &amp; DESIGN TOOLS USED</th><td>Prototype generated with Claude (Anthropic) and iteratively refined/verified with AI coding assistance (Gemini / Antigravity). Optional Q&amp;A chat uses Gemini API securely via Vercel serverless function (<code>/api/assistant</code>) with automatic local rule-based fallback. Tools: HTML, CSS, JavaScript, Three.js, NASA Blue Marble textures, Google Fonts, Node.js test runner (12/12 passing), FormSubmit, VS Code, GitHub, Vercel. <strong>Team&rsquo;s own work:</strong> Problem analysis, starter-pack data verification, UI direction &amp; mobile testing, 3D simulator design decisions, handbook preparation, and team presentation.</td></tr>
+  <tr><th>STAGE PRESENTERS (5–6 NAMES)</th><td><mark>[Add final 5–6 speaker names from Team মহাজাগতিক 18 before uploading PDF]</mark></td></tr>
 </table>
 
 <h2>Common Case Verification — CDM-2026-884 (Meghna-Sat 1)</h2>
 <ul>
-  <li><strong>Inputs:</strong> Altitude 540 km; Intruder SL-16 DEB (~0.4 m); TCA 26 h; Miss distance 420 m; Uncertainty &plusmn;650 m; P<sub>c</sub> 8.5&times;10<sup>&minus;4</sup> (~1 in 1,175); Next fresh radar in 5 h; Burn upload deadline 14 h from now (12 h before TCA); Fuel 18% (~2 months mission life per burn); Coastal flood-mapping pass in 18 h.</li>
+  <li><strong>Inputs:</strong> Altitude 540 km; Intruder SL-16 DEB (~0.4 m); TCA 26 h; Miss distance 420 m; Uncertainty &plusmn;650 m; P<sub>c</sub> 8.5&times;10<sup>&minus;4</sup> (~1 in 1,176); Next fresh radar in 5 h; Burn upload deadline 14 h from now (12 h before TCA); Fuel 18% (~2 months mission life per burn); Coastal flood-mapping pass in 18 h.</li>
   <li><strong>Recommendation:</strong> <strong>PREP &amp; WAIT FOR FRESH RADAR</strong> &mdash; P<sub>c</sub> exceeds 10<sup>&minus;4</sup> (Critical), but the uncertainty (&plusmn;650 m) is wider than the miss distance (420 m) and a fresh radar pass arrives in 5 h (9 h before the 14 h upload deadline, exceeding the 60 min margin). Meanwhile, request a maneuver plan from flight dynamics so a burn can be executed immediately if P<sub>c</sub> remains high.</li>
 </ul>
 </body></html>
